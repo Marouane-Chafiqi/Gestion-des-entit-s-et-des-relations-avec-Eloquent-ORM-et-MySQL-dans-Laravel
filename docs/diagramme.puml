@@ -1,0 +1,12 @@
+@startuml
+class Category { id; name; description }
+class Product { id; category_id; name; price; stock; description }
+class Client { id; first_name; last_name; email; phone; address }
+class Order { id; client_id; total_amount; status }
+class OrderItem { id; order_id; product_id; quantity; unit_price }
+Category "1" -- "0..*" Product
+Client "1" -- "0..*" Order
+Order "1" *-- "1..*" OrderItem
+Product "1" -- "0..*" OrderItem
+Order "0..*" .. "0..*" Product : via order_items
+@enduml
